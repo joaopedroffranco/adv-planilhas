@@ -1,0 +1,10 @@
+[Unit]
+Description=Executar a sincronização DJEN diariamente às 10h23 de Brasília
+
+[Timer]
+OnCalendar=*-*-* 10:23:00 America/Sao_Paulo
+Persistent=true
+Unit=adv-planilhas.service
+
+[Install]
+WantedBy=timers.target

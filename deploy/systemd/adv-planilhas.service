@@ -1,0 +1,19 @@
+[Unit]
+Description=Sincronizar publicações do DJEN com o Google Sheets
+Wants=network-online.target ollama.service
+After=network-online.target ollama.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/adv-planilhas
+EnvironmentFile=/etc/adv-planilhas/adv-planilhas.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/adv-planilhas/.venv/bin/python /opt/adv-planilhas/sincronizar_sheets.py
+TimeoutStartSec=55min
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
